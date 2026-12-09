@@ -1,0 +1,416 @@
+/* ==========================================================================
+   هیروی متحرک الگانته — همهٔ استایل‌ها در همین فایل است تا انتقال به Next.js
+   فقط کپی کردن دو فایل (کامپوننت + این CSS) و پوشهٔ products باشد.
+   ========================================================================== */
+
+.elegant-hero {
+  --bone: #f5f3ef;
+  --stone: #e6e2d9;
+  --stone-edge: #d5cec0;
+  --espresso: #2c2825;
+  --olive: #5e644d;
+  --olive-deep: #4a4f3d;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--bone);
+  color: var(--espresso);
+}
+
+/* نور نرم استودیویی روی زمینهٔ استخوانی */
+.elegant-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(115% 90% at 8% 0%, #fdfbf7 0%, rgba(253, 251, 247, 0) 58%),
+    radial-gradient(90% 80% at 96% 100%, #eeeae2 0%, rgba(238, 234, 226, 0) 62%);
+}
+
+.elegant-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  grid-template-areas: "copy stage";
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3.5rem);
+  width: min(1480px, 100%);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 6rem);
+}
+
+/* ------------------------------- متن ---------------------------------- */
+
+.elegant-hero__copy {
+  grid-area: copy;
+  max-width: 32rem;
+  justify-self: start;
+}
+
+.elegant-hero__eyebrow {
+  margin: 0 0 clamp(0.9rem, 2vw, 1.6rem);
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  font-size: clamp(0.72rem, 0.85vw, 0.82rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: rgba(44, 40, 37, 0.55);
+}
+
+.elegant-hero__title {
+  margin: 0;
+  font-family: "Markazi Text", "Vazirmatn", Georgia, serif;
+  font-size: clamp(2.9rem, 6vw, 5.4rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+}
+
+.elegant-hero__lede {
+  max-width: 24rem;
+  margin: clamp(1.1rem, 2.2vw, 1.7rem) 0 0;
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.95;
+  color: rgba(44, 40, 37, 0.7);
+}
+
+.elegant-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  padding: 0.95rem 2.4rem;
+  border-radius: 3px;
+  background: var(--olive);
+  color: #f8f6f1;
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.elegant-hero__cta:hover {
+  background: var(--olive-deep);
+  transform: translateY(-1px);
+}
+
+.elegant-hero__cta:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 3px;
+}
+
+/* ------------------------------- صحنه --------------------------------- */
+
+.elegant-hero__stage {
+  grid-area: stage;
+  position: relative;
+  height: clamp(420px, 66vh, 720px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.elegant-hero__stage.is-ready,
+.elegant-hero.is-static .elegant-hero__stage {
+  opacity: 1;
+}
+
+.elegant-hero__scene {
+  position: absolute;
+  inset: 0;
+}
+
+.elegant-hero__stage.is-ready .elegant-hero__scene {
+  animation: scene-cycle 7.5s linear both;
+}
+
+/* سکوهای سنگی شناور */
+.stage-slab {
+  position: absolute;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #f3efe8 0%,
+    var(--stone) 45%,
+    var(--stone-edge) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 20px -10px rgba(74, 63, 50, 0.3),
+    0 30px 46px -30px rgba(74, 63, 50, 0.24);
+  z-index: 1;
+}
+
+.stage-slab--back {
+  top: 38%;
+  left: 12%;
+  width: 46%;
+}
+
+.stage-slab--mid {
+  top: 60%;
+  left: 30%;
+  width: 52%;
+}
+
+.stage-slab--front {
+  top: 82%;
+  left: 14%;
+  width: 54%;
+}
+
+/* لایهٔ هر محصول */
+.hero-layer {
+  position: absolute;
+  bottom: calc(100% - var(--tier-top) + 6px);
+  left: var(--x);
+  height: var(--h);
+  z-index: var(--z, 2);
+  animation: hero-rise 1.6s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.hero-layer__float {
+  height: 100%;
+  animation: hero-float var(--float-dur, 6.4s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.hero-layer img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 16px 18px rgba(62, 50, 38, 0.16));
+  user-select: none;
+}
+
+.hero-layer__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 92%;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(64, 52, 40, 0.3) 0%,
+    rgba(64, 52, 40, 0) 72%
+  );
+  filter: blur(2px);
+  transform: translate(-50%, 50%);
+  animation: shadow-in 0.9s ease both;
+  animation-delay: calc(var(--enter-delay, 0ms) + 0.45s);
+}
+
+.hero-layer--pot {
+  --tier-top: 38%;
+  --x: 16%;
+  --h: 26%;
+  --z: 2;
+  --enter-delay: 200ms;
+  --float-delay: 1.6s;
+  --float-dur: 7.2s;
+}
+
+.hero-layer--knife {
+  --tier-top: 60%;
+  --x: 60%;
+  --h: 48%;
+  --z: 3;
+  --enter-delay: 800ms;
+  --float-delay: 2.3s;
+  --float-dur: 6.4s;
+}
+
+.hero-layer--turner {
+  --tier-top: 82%;
+  --x: 20%;
+  --h: 36%;
+  --z: 4;
+  --enter-delay: 1350ms;
+  --float-delay: 2.9s;
+  --float-dur: 6.8s;
+}
+
+.hero-layer--peeler {
+  --tier-top: 60%;
+  --x: 68%;
+  --h: 22%;
+  --z: 5;
+  --enter-delay: 1900ms;
+  --float-delay: 3.4s;
+  --float-dur: 5.8s;
+}
+
+/* ----------------------------- موشن ----------------------------------- */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.965);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes shadow-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 50%) scaleX(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 50%) scaleX(1);
+  }
+}
+
+/* محو شدن صحنه در پایان هر دور تا حلقه نرم restart شود */
+@keyframes scene-cycle {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ------- ترکیب ثابت: کاهش حرکت یا آماده نبودن لایه‌های تصویری ------- */
+
+.elegant-hero.is-static .elegant-hero__scene,
+.elegant-hero.is-static .hero-layer,
+.elegant-hero.is-static .hero-layer__float,
+.elegant-hero.is-static .hero-layer__shadow {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.elegant-hero.is-static .hero-layer__shadow {
+  transform: translate(-50%, 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elegant-hero__scene,
+  .hero-layer,
+  .hero-layer__float,
+  .hero-layer__shadow {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-layer__shadow {
+    transform: translate(-50%, 50%);
+  }
+
+  .elegant-hero__stage {
+    opacity: 1;
+  }
+}
+
+/* ----------------------------- موبایل --------------------------------- */
+
+@media (max-width: 900px) {
+  .elegant-hero {
+    min-height: auto;
+  }
+
+  .elegant-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "stage";
+    gap: clamp(1.5rem, 5vw, 2.5rem);
+    padding: clamp(2rem, 7vw, 3rem) clamp(1.25rem, 5vw, 2rem) 0;
+  }
+
+  .elegant-hero__copy {
+    max-width: 100%;
+  }
+
+  .elegant-hero__title {
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+  }
+
+  .elegant-hero__lede {
+    max-width: 22rem;
+  }
+
+  .elegant-hero__stage {
+    width: 100%;
+    max-width: 34rem;
+    height: clamp(300px, 48vh, 420px);
+    margin-top: 0.5rem;
+    justify-self: center;
+  }
+
+  .stage-slab {
+    height: 11px;
+  }
+
+  .stage-slab--back {
+    top: 36%;
+    left: 0%;
+    width: 58%;
+  }
+
+  .stage-slab--mid {
+    top: 59%;
+    left: 26%;
+    width: 56%;
+  }
+
+  .stage-slab--front {
+    top: 82%;
+    left: 2%;
+    width: 60%;
+  }
+
+  .hero-layer--pot {
+    --tier-top: 36%;
+    --x: 6%;
+    --h: 25%;
+  }
+
+  .hero-layer--knife {
+    --tier-top: 59%;
+    --x: 60%;
+    --h: 47%;
+  }
+
+  .hero-layer--turner {
+    --tier-top: 82%;
+    --x: 8%;
+    --h: 35%;
+  }
+
+  .hero-layer--peeler {
+    --tier-top: 59%;
+    --x: 68%;
+    --h: 20%;
+  }
+}
